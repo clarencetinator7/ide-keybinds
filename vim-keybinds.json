@@ -1,0 +1,74 @@
+{
+  // Set Space as the leader key for custom keybindings
+  "vim.leader": "<space>",
+
+  // Insert mode keybindings
+  "vim.insertModeKeyBindings": [
+    {
+      // Press 'j' twice to exit insert mode (easier than pressing Escape)
+      "before": ["j", "j"],
+      "after": ["<Esc>"]
+    }
+  ],
+
+  // Normal mode keybindings (non-recursive to prevent infinite loops)
+  "vim.normalModeKeyBindingsNonRecursive": [
+    {
+      // Press 'K' to insert a line break
+      "before": ["K"],
+      "commands": ["lineBreakInsert"],
+      "silent": true
+    },
+    {
+      // Space+g+d: Go to Definition
+      "before": ["<leader>", "g", "d"],
+      "commands": ["editor.action.revealDefinition"]
+    },
+    {
+      // Space+g+r: Find all References
+      "before": ["<leader>", "g", "r"],
+      "commands": ["editor.action.referenceSearch.trigger"]
+    },
+    {
+      // Space+g+i: Go to Implementation
+      "before": ["<leader>", "g", "i"],
+      "commands": ["editor.action.goToImplementation"]
+    },
+    {
+      // Space+g+t: Go to Type Definition
+      "before": ["<leader>", "g", "t"],
+      "commands": ["editor.action.goToTypeDefinition"]
+    },
+    {
+      // Space+s+f: Find in Files (global search)
+      "before": ["<leader>", "s", "f"],
+      "commands": ["workbench.action.findInFiles"]
+    },
+    {
+      // Space+t+t: Toggle Terminal
+      "before": ["<leader>", "t", "t"],
+      "commands": ["workbench.action.terminal.toggleTerminal"]
+    },
+    {
+      // Space+e: Open File Explorer
+      "before": ["<leader>", "e"],
+      "commands": ["workbench.view.explorer"]
+    },
+    {
+      // Ctrl+j: Move line down
+      "before": ["ctrl+j"],
+      "commands": ["editor.action.moveLinesDownAction"]
+    },
+    {
+      // Ctrl+k: Move line up
+      "before": ["ctrl+k"],
+      "commands": ["editor.action.moveLinesUpAction"]
+    }
+  ],
+
+  // Configure which keys VS Code should handle (false = let Vim handle it)
+  "vim.handleKeys": {
+    "<C-a>": false, // Let Vim handle Ctrl+a (select all in normal mode)
+    "<C-f>": false // Let Vim handle Ctrl+f (forward in normal mode)
+  }
+}
